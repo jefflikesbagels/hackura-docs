@@ -37,7 +37,7 @@ If ADB later reports **no permissions**, review the [NixOS ADB setup guide](http
 
 ## Optional development checks
 
-Run `pwsh -NoProfile -File tests/Smoke.ps1` or use `powershell.exe` in Windows PowerShell. Under Bash, run `bash tests/launcher.sh`. These tests use fixtures and require no vehicle.
+Run `pwsh -NoProfile -File tests/Smoke.ps1` or use `powershell.exe` in Windows PowerShell. Under Bash, run `bash tests/launcher.sh`. On Linux, run `bash tests/linux.sh` to exercise the installer with simulated head units. These tests require no vehicle.
 
 ## Prepare your package
 
@@ -55,6 +55,6 @@ On Windows, run the following in PowerShell.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/Hackura-Installer.ps1 -Action Verify
 ```
 
-On Linux, run `bash hackura.sh verify`. Look for **Verified package** and your build label. The checksum confirms that the APK matches the metadata. It cannot establish who created the package. If verification fails, stop and recover the matching files from your private backup.
+On Linux, run `bash hackura.sh verify`. Look for **Verified package** and your build label. Verification checks the APK checksum and confirms the build label matches the entry in `known-builds.json`. It cannot establish who created the package. If verification fails, stop and recover the matching files from your private backup.
 
 [Next → Connect the head unit](Head-unit.md)
