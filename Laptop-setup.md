@@ -1,60 +1,70 @@
-# Set up the laptop
+# Set up your laptop
 
-[Getting started](README.md) / **2 of 4** / [Head unit](Head-unit.md) / [Install](Install.md)
+[Getting started](README.md) › **2 of 3** › [Head unit](Head-unit.md)
 
-Do this on Wi-Fi before visiting the car. Open the **hackura/t400b-cross-platform** branch of your local RDX-ReverseEngineering-public checkout or extract its ZIP. Open a terminal in the folder containing `Hackura-Installer.cmd`, `hackura.sh` and `shell.nix`. Use a writable folder outside cloud sync.
+Do this on Wi-Fi before going to the car. Android Debug Bridge (ADB) lets the laptop communicate with the head unit over USB. You only need the command-line tools for this walkthrough.
+
+Choose [Windows](#windows-10-or-11), [Linux](#linux) or [NixOS](#nixos), then [check your setup](#check-your-setup).
 
 ## Windows 10 or 11
 
-Double-click **Hackura-Installer.cmd**. Windows PowerShell and the included Windows ADB files handle the connection. The window should open and report no car while disconnected. Close it before copying any package files.
+1. Download **SDK Platform-Tools for Windows** from [Android Developers](https://developer.android.com/tools/releases/platform-tools).
+2. Extract the ZIP. Open the folder containing `adb.exe` and the accompanying DLL files. Keep these files together.
+3. In File Explorer, click the address bar, type `powershell` and press Enter.
+4. Run this command to make ADB available in this PowerShell window.
 
-<!-- Screenshot 02 · Windows installer with the connection row and package row visible. -->
+```powershell
+$env:Path = "$($PWD.Path);$env:Path"
+```
+
+Keep this window open. If you close it, repeat steps 3 and 4. The change lasts only for this session.
+
+<!-- Screenshot 02 | File Explorer showing adb.exe and the PowerShell window. Crop the account name. -->
 
 ## Linux
 
-Install PowerShell 7 and Android platform-tools through your distribution or use the Nix shell below. Run the following from the utility folder.
+If `adb version` already works, go to [Check your setup](#check-your-setup). Otherwise, use your distribution’s Android platform-tools package or download **SDK Platform-Tools for Linux** from [Android Developers](https://developer.android.com/tools/releases/platform-tools).
+
+For the ZIP download, extract the archive and open a terminal in the directory containing `adb`. Run the following in that terminal.
 
 ```bash
-bash hackura.sh setup
+export PATH="$PWD:$PATH"
 ```
 
-Look for both PowerShell and Android Debug Bridge versions. This checks the tools already on your path. If either is missing, resolve that before connecting the laptop. The installer does not need a JDK or Android Studio.
+Keep this terminal open. The path change ends when you close it.
 
 ## NixOS
 
-With a configured nixpkgs channel, run these commands in the utility folder.
+Open a terminal and choose **one** command. With a configured nixpkgs channel, use the following.
 
 ```bash
-nix-shell
-bash hackura.sh setup
+nix-shell -p android-tools
 ```
 
-Keep using this shell for all later commands. It supplies Bash, coreutils, PowerShell and Android tools from nixpkgs. If your system uses flakes without a nixpkgs channel, use `nix shell nixpkgs#powershell nixpkgs#android-tools` instead of `nix-shell`.
+If you use the Nix command with flakes enabled, use this instead.
 
-If ADB later reports **no permissions**, review the [NixOS ADB setup guide](https://wiki.nixos.org/wiki/Android#ADB_setup) for your release. USB access is managed by the host. Avoid running the installer as root.
+```bash
+nix shell nixpkgs#android-tools
+```
 
-<!-- Screenshot 03 · Nix shell showing the two version lines. -->
+Stay in the shell while working at the car. If you see **no permissions** after connecting, check the host USB access guidance in the [NixOS Android guide](https://wiki.nixos.org/wiki/Android#ADB_setup). Opening a shell supplies the tools. USB permissions depend on the host.
 
-## Optional development checks
+<!-- Screenshot 03 | Nix command and ADB version in the same terminal window. -->
 
-Run `pwsh -NoProfile -File tests/Smoke.ps1` or use `powershell.exe` in Windows PowerShell. Under Bash, run `bash tests/launcher.sh`. On Linux, run `bash tests/linux.sh` to exercise the installer with simulated head units. These tests require no vehicle.
+## Check your setup
 
-## Prepare your package
-
-Skip this section for compatibility checks. Otherwise copy the entire **app** folder from your own trusted prior build into **installer**. Confirm these paths exist directly under the utility folder.
+Run both commands in the same window, with the laptop disconnected from the car.
 
 ```text
-installer/app/hackura.apk
-installer/app/build.json
-installer/app/known-builds.json
+adb version
+adb devices
 ```
 
-On Windows, run the following in PowerShell.
+The first command should print **Android Debug Bridge version**. The second should print **List of devices attached**. An empty list is expected at this point. A first-run message about starting the ADB daemon is normal.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/Hackura-Installer.ps1 -Action Verify
-```
+- **Command not found or not recognized** — Repeat the setup for your operating system in the current terminal.
+- **Another device is listed** — Unplug other Android devices and close running emulators. Run `adb devices` again so you can recognize the new entry at the car.
 
-On Linux, run `bash hackura.sh verify`. Look for **Verified package** and your build label. Verification checks the APK checksum and confirms the build label matches the entry in `known-builds.json`. It cannot establish who created the package. If verification fails, stop and recover the matching files from your private backup.
+Keep these instructions available offline. Take the laptop and cable to the parked vehicle.
 
-[Next → Connect the head unit](Head-unit.md)
+[← Getting started](README.md) · [Next → Connect to the head unit](Head-unit.md)

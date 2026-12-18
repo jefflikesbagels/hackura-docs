@@ -1,22 +1,32 @@
-# Hackura · Getting started
+# Getting started with Hackura
 
-**1 of 4** &nbsp; / &nbsp; [Laptop setup](Laptop-setup.md) → [Head unit](Head-unit.md) → [Install Hackura](Install.md)
+Hackura brings full-screen Android Auto to compatible Acura displays. This guide walks you through a first connection to the **head unit**, the computer behind the dashboard display.
 
-Hackura runs full-screen Android Auto on compatible Acura displays. Start with a laptop and the car parked. Leave your phone unplugged until the last step.
+By the end, you’ll have confirmed whether your laptop can communicate with the head unit, recorded its software version and screen size, and restored the USB port for normal phone use.
 
-## Choose your stopping point
+## Follow the guide
 
-- **Checking compatibility?** The utility can identify the head unit and save a report without installing an app. Stop after [the compatibility check](Head-unit.md#check-the-result).
-- **Installing or updating?** You also need your own previously built Hackura package and its matching metadata. Neither T400 archive includes a ready-to-install APK. This branch does not build one from the car.
+| Step | What you’ll do | When you’re ready to move on |
+| --- | --- | --- |
+| 1 · [Getting started](#before-you-go-to-the-car) | Gather your equipment and identify the controls. | You can locate the three buttons and the phone projection port. |
+| 2 · [Set up your laptop](Laptop-setup.md) | Get Android Debug Bridge (ADB) working on Windows, Linux or NixOS. | The terminal prints the ADB version. |
+| 3 · [Connect to the head unit](Head-unit.md) | Select USB mode, authorize the laptop and check the display. | You’ve recorded the results and confirmed phone projection works again. |
 
-The kits report success on **2019 and 2021 Acura RDX** vehicles. Model year alone cannot confirm compatibility. The installer compares software properties, a 1920 × 720 screen and two factory apps against its profile. A match is a prerequisite, not a guarantee.
+## Before you go to the car
 
-## Before you start
+- Use a charged laptop and a **USB data cable** suitable for your laptop and the vehicle’s Android Auto / CarPlay port. A cable that only charges won’t work.
+- Bring your usual phone and its cable for the final check. Disconnect the phone before starting.
+- Locate **Back**, **Home** and **Sideview**. Sideview is the side-panel button.
+- Work while parked, with permission to service the vehicle. Allow time to return the USB port to its original setting before driving.
 
-Bring a charged Windows or Linux laptop, a suitable USB data cable for the vehicle’s projection port and an Android Auto phone. Use a vehicle you own or have permission to service. Allow enough parked time to reconnect the phone and check normal operation before driving.
+<!-- Photo 01 | Dashboard overview with display and controls in the same frame. -->
 
-Keep the kit in a private local folder. Your APK, logs and phone settings can contain vehicle or device data. Before sharing photos, crop out serial numbers, phone names, routes and notifications.
+## Which vehicles does this cover?
 
-<!-- Photo 01 · Parked dashboard with the projection display and side-panel controls visible. -->
+The T400 and T400b notes report tests on **2019 and 2021 Acura RDX** models. The steps follow those controls and menu layouts. If yours differ, stop and record what you see. A successful ADB connection confirms communication only. It cannot establish full Hackura compatibility.
 
-[Next → Set up the laptop](Laptop-setup.md)
+[Next → Set up your laptop](Laptop-setup.md)
+
+---
+
+Contributing photos or screenshots? See the [capture checklist](Photos.md).
